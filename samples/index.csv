@@ -1,0 +1,8 @@
+file,label,truth,original
+stairs_up_scheller_biz_27oct.zip,Stairs up · Scheller Biz · 27 Oct,Brian logged: one stair trip up,input/data_ii/scheller_biz_up/Barometer.csv
+stairs_down_van_leer_27oct.zip,Stairs down · Van Leer · 27 Oct,Brian logged: one stair trip down,input/data_ii/van_leer_down/Barometer.csv
+level_walk_scheller_tower_27oct.zip,Level walk · Scheller Tower · 27 Oct,"Brian logged: walking on one floor, no floor change",input/data_ii/scheller_tower_normal/Barometer.csv
+stairs_up_two_flights_scheller_biz_28oct.zip,Stairs up with a pause · Scheller Biz · 28 Oct,Brian logged: one stair trip up,input/data_ii/scheller_biz_up_3/Barometer.csv
+standing_glc_27oct.zip,Standing still · GLC · 27 Oct evening,Brian logged: standing at the GLC spot,input/data/graduate_living_center_iii/Barometer.csv
+standing_barnes_noble_27oct.zip,Standing still · Barnes & Noble · 27 Oct afternoon,Brian logged: standing at the Barnes & Noble spot,input/data/barnes_and_noble_ii/Barometer.csv
+walk_ims_9min_20oct.zip,9-minute recording · IMS · 20 Oct,Brian logged: IMS building visit (IMS is not in the fingerprint database),input/data/institute_for_matter_and_systems/Barometer.csv
