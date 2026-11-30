@@ -20,8 +20,9 @@ import numpy as np
 import pandas as pd
 
 FLOOR_STEP_HPA = 0.2          # Muralidharan et al. (2014): minimum pressure change for a floor change
-STAIRS_MAX_RATE = 0.04        # hPa/s; our real stair trips (Brian, Oct 2026) are 0.012-0.019 hPa/s.
-ELEVATOR_MIN_RATE = 0.04      # Provisional: we have no real elevator recordings yet, so there is no "unsure" band.
+STAIRS_MAX_RATE = 0.05        # hPa/s. Below this: stairs. Set from 203 labelled trips (Nov 2026): every elevator
+ELEVATOR_MIN_RATE = 0.066     # trip was >= 0.055 hPa/s, every stair trip <= 0.065. Between the two: unsure, because
+                              # fast one-floor stair trips and a slow elevator (building 2) overlap there.
 MERGE_GAP_S = 15              # same-direction movements closer than this are one trip (landings, turns)
 NO_MATCH_HPA = 0.5            # about one floor (4 m). Leaving one session out, 13 of 15 visits were within 0.17 hPa
                               # of their own building's fingerprint (the other two, both BIOS, were 0.61 and 0.75).
