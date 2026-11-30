@@ -33,10 +33,8 @@ CAVEATS = [
     "Movements, heights and floor counts are not affected.",
     "Floor counts are the height change divided by an assumed floor height (4 m unless changed in "
     "Settings). They have not been checked against real floor labels yet.",
-    "Stairs or elevator is decided from how fast pressure changes. In 203 labelled trips (2 people, "
-    "2 phones, ES&T, the W23 parking deck and 3 homes) every trip below 0.05 hPa/s was stairs and every trip from "
-    "0.066 hPa/s was an elevator. In between, fast one-floor stair climbs and a slow elevator overlap, so "
-    "the app says it is unsure. Other people, phones and elevators may differ.",
+    "Every stair trip we have recorded changes pressure at 0.012–0.019 hPa/s. Anything faster than "
+    "0.04 hPa/s is labelled an elevator, but we have no elevator recordings to confirm that threshold.",
     "Pressure cannot tell walking on one floor from standing still: both show as “still”.",
     "A movement must change pressure by at least 0.2 hPa (about 1.7 m) to be reported.",
 ]
@@ -125,7 +123,7 @@ def building_label(s: dict) -> tuple[str, str]:
 def details(s: dict) -> str:
     """What we can say about a segment beyond 'still' / 'went up' / 'went down'."""
     if s["type"] != "still":
-        mode = {"stairs": "by stairs", "elevator": "by elevator"}.get(s["mode"], "by stairs or elevator (unsure)")
+        mode = {"stairs": "by stairs", "elevator": "by elevator (untested guess)"}.get(s["mode"], "by stairs or elevator (unsure)")
         return (f"{abs(s['delta_height_m']):.1f} m (about {plural(s['floors'], 'floor')}) {mode}, "
                 f"{abs(s['delta_height_m']) / s['duration_s']:.2f} m/s")
     parts = []

@@ -212,8 +212,6 @@ def test_page_renders_a_sample_without_errors():
     assert [m.value for m in at.metric][:2] == ["1:59", "0:43"]
 
 
-def test_travel_mode_rule_on_labelled_rates():
-    # boundaries from the Nov 2026 labelled trips (see analysis/): 0.05 and 0.066 hPa/s
-    assert tp.travel_mode(0.019) == "stairs" and tp.travel_mode(0.049) == "stairs"
-    assert tp.travel_mode(0.055) == "unsure" and tp.travel_mode(0.065) == "unsure"
-    assert tp.travel_mode(0.066) == "elevator" and tp.travel_mode(0.13) == "elevator"
+def test_travel_mode_rule_is_the_provisional_cutoff():
+    assert tp.travel_mode(0.019) == "stairs" and tp.travel_mode(0.039) == "stairs"
+    assert tp.travel_mode(0.04) == "elevator" and tp.travel_mode(0.13) == "elevator"
